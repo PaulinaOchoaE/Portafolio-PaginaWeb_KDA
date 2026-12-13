@@ -1,0 +1,51 @@
+{% extends 'core/base.html' %}
+
+{% block titulo %}Artistas · K/DA{% endblock %}
+{% block descripcion %}Las artistas detrás de las voces de K/DA: Miyeon, Soyeon, Madison Beer, Jaira Burns, Sophie Powers, Mimi Webb y más.{% endblock %}
+
+{% block contenido %}
+<section class="contenedor pagina-cab">
+    <p class="etiqueta-sup">Detrás de las voces</p>
+    <h2 class="titulo">Artistas</h2>
+    <p class="bajada">Las cantantes y raperas que han dado vida a K/DA, de Corea del Sur a Estados Unidos.</p>
+</section>
+
+<section class="contenedor seccion" style="padding-top: 40px">
+    <div class="barra">
+        <label class="buscador">
+            <span class="oculto">Buscar</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="buscar" placeholder="Buscar artista o grupo" autocomplete="off">
+        </label>
+        {% if paises %}
+        <div class="barra-grupo" role="group" aria-label="Filtrar por país">
+            <span>País:</span>
+            <button type="button" class="chip" aria-pressed="true" data-filtro="pais" data-valor="todas">Todos</button>
+            {% for p in paises %}<button type="button" class="chip" aria-pressed="false" data-filtro="pais" data-valor="{{ p }}">{{ p }}</button>{% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    <p class="contador" id="cuenta" aria-live="polite"></p>
+
+    <div class="artistas">
+        {% for a in artistas %}
+        <div class="item reveal" style="--i: {{ forloop.counter0 }}" data-pais="{{ a.pais }}" data-q="{{ a.nombre }} {{ a.grupo }} {{ a.pais }}">
+            <a class="artista" href="{% url 'core:artista_detalle' a.pk %}" style="--c1: {{ a.personajes.all.0.color|default:'#8b5cf6' }}">
+                <span class="avatar">{% if a.imagen_url %}<img src="{{ a.imagen_url }}" alt="" loading="lazy">{% else %}{{ a.nombre|slice:":1"|upper }}{% endif %}</span>
+                <div>
+                    <h3>{{ a.nombre }}</h3>
+                    <p class="meta">{% if a.grupo %}{{ a.grupo }}{% if a.pais %} · {% endif %}{% endif %}{{ a.pais }}</p>
+                </div>
+                <div>
+                    {% for p in a.personajes.all %}<span class="etiqueta">{{ p.nombre }}</span>{% endfor %}
+                    <span class="meta">{{ a.canciones.all|length }} canci{{ a.canciones.all|length|pluralize:"ón,ones" }}</span>
+                </div>
+            </a>
+        </div>
+        {% empty %}
+        <p class="vacio">Aún no hay artistas. Agrégalos desde el panel de administración.</p>
+        {% endfor %}
+    </div>
+    <p class="vacio oculto" id="vacio">No encontramos artistas con esos filtros.</p>
+</section>
+{% endblock %}

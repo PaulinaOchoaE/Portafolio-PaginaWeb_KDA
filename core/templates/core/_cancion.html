@@ -1,0 +1,24 @@
+<div class="item reveal" style="--i: {{ forloop.counter0 }}"
+     data-anio="{{ c.anio }}"
+     data-pj="{% for p in c.personajes.all %}{{ p.pk }}{% if not forloop.last %} {% endif %}{% endfor %}"
+     data-q="{{ c.titulo }} {{ c.album }} {% for a in c.artistas.all %}{{ a.nombre }} {% endfor %}">
+    <article class="cancion" style="--c1: {{ c.personajes.all.0.color|default:'#ff4fa3' }}; --c2: {{ c.personajes.all.1.color|default:'#8b5cf6' }}">
+        <div class="portada">
+            {% if c.portada_url %}<img src="{{ c.portada_url }}" alt="" loading="lazy">{% endif %}
+            <span class="anio">{{ c.anio }}</span>
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="cuerpo">
+            <h3>{{ c.titulo }}</h3>
+            <span class="album">{% if c.album %}{{ c.album }}{% else %}Sencillo{% endif %}</span>
+            {% if c.descripcion %}<p class="resumen">{{ c.descripcion }}</p>{% endif %}
+            <div class="puntos">
+                {% for p in c.personajes.all %}<span class="punto" style="--c: {{ p.color }}">{{ p.nombre }}</span>{% endfor %}
+            </div>
+            <div class="pie">
+                <button type="button" class="btn btn-fantasma btn-chico" data-cancion="{{ c.pk }}">Detalles</button>
+                <a class="btn btn-primario btn-chico" href="{{ c.enlace_escuchar }}" target="_blank" rel="noopener">▶ Escuchar</a>
+            </div>
+        </div>
+    </article>
+</div>

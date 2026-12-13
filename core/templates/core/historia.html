@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+
+{% block titulo %}Historia · K/DA{% endblock %}
+{% block descripcion %}La historia de K/DA: del debut en el Mundial 2018 con POP/STARS al regreso de 2026 con FIRESTARTER.{% endblock %}
+
+{% block contenido %}
+<section class="contenedor pagina-cab">
+    <p class="etiqueta-sup">2018 – 2026</p>
+    <h2 class="titulo">Historia de K/DA</h2>
+    <p class="bajada">Un grupo creado para el Mundial de League of Legends que terminó llenando escenarios, listas de éxitos y, seis años después, volviendo por más.</p>
+</section>
+
+<section class="contenedor seccion" style="padding-top: 40px">
+    {% if anios %}
+    <div class="barra">
+        <div class="barra-grupo" role="group" aria-label="Saltar a un año">
+            <span>Ir a:</span>
+            {% for a in anios %}<button type="button" class="chip" aria-pressed="false" data-anio-hito="{{ a }}">{{ a }}</button>{% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="linea">
+        <div class="linea-progreso" aria-hidden="true"></div>
+        {% for h in hitos %}
+        <article class="hito reveal" data-anio="{{ h.anio|default_if_none:'' }}">
+            <button type="button" class="hito-tarjeta" aria-expanded="false">
+                <span class="fecha">{% if h.etiqueta %}{{ h.etiqueta }}{% elif h.fecha %}{{ h.fecha|date:"j \d\e F \d\e Y" }}{% endif %}</span>
+                <h3>{{ h.titulo }}</h3>
+                <p>{{ h.descripcion }}</p>
+                <span class="mas">Leer más ↓</span>
+            </button>
+        </article>
+        {% empty %}
+        <p class="vacio">Aún no hay hitos. Agrégalos desde el panel de administración.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

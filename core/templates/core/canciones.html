@@ -1,0 +1,44 @@
+{% extends 'core/base.html' %}
+
+{% block titulo %}Canciones · K/DA{% endblock %}
+{% block descripcion %}Toda la música de K/DA: POP/STARS, el EP ALL OUT y el EP FIRESTARTER, con las voces de cada canción.{% endblock %}
+
+{% block contenido %}
+<section class="contenedor pagina-cab">
+    <p class="etiqueta-sup">Discografía</p>
+    <h2 class="titulo">Canciones</h2>
+    <p class="bajada">De POP/STARS a FIRESTARTER. Filtra por año o personaje, o busca por título, álbum o artista.</p>
+</section>
+
+<section class="contenedor seccion" style="padding-top: 40px">
+    <div class="barra">
+        <label class="buscador">
+            <span class="oculto">Buscar</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="buscar" placeholder="Buscar canción, álbum o artista" autocomplete="off">
+        </label>
+        <div class="barra-grupo" role="group" aria-label="Filtrar por año">
+            <span>Año:</span>
+            <button type="button" class="chip" aria-pressed="true" data-filtro="anio" data-valor="todas">Todos</button>
+            {% for a in anios %}<button type="button" class="chip" aria-pressed="false" data-filtro="anio" data-valor="{{ a }}">{{ a }}</button>{% endfor %}
+        </div>
+        <div class="barra-grupo" role="group" aria-label="Filtrar por personaje">
+            <span>Personaje:</span>
+            <button type="button" class="chip" aria-pressed="true" data-filtro="pj" data-valor="todas">Todos</button>
+            {% for p in personajes %}<button type="button" class="chip" aria-pressed="false" data-filtro="pj" data-valor="{{ p.pk }}">{{ p.nombre }}</button>{% endfor %}
+        </div>
+    </div>
+    <p class="contador" id="cuenta" aria-live="polite"></p>
+
+    <div class="canciones">
+        {% for c in canciones %}{% include 'core/_cancion.html' %}
+        {% endfor %}
+    </div>
+    <p class="vacio oculto" id="vacio">No encontramos canciones con esos filtros.</p>
+</section>
+{% endblock %}
+
+{% block datos %}
+{{ personajes_json|json_script:"datos-personajes" }}
+{{ canciones_json|json_script:"datos-canciones" }}
+{% endblock %}

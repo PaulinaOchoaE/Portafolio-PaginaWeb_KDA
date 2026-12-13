@@ -1,0 +1,48 @@
+{% extends 'core/base.html' %}
+
+{% block titulo %}{{ artista.nombre }} · K/DA{% endblock %}
+{% block descripcion %}{{ artista.biografia|default:artista.nombre|truncatechars:150 }}{% endblock %}
+
+{% block contenido %}
+<section class="contenedor" style="padding-top: 40px">
+    <a class="volver" href="{% url 'core:artistas' %}">← Todas las artistas</a>
+    <div class="ficha" style="padding-top: 20px; --c1: {{ color|default:'#8b5cf6' }}">
+        <span class="avatar">{% if artista.imagen_url %}<img src="{{ artista.imagen_url }}" alt="">{% else %}{{ artista.nombre|slice:":1"|upper }}{% endif %}</span>
+        <div>
+            <h1>{{ artista.nombre }}</h1>
+            <p class="meta">{% if artista.grupo %}{{ artista.grupo }}{% if artista.pais %} · {% endif %}{% endif %}{{ artista.pais }}</p>
+        </div>
+    </div>
+</section>
+
+<section class="contenedor seccion" style="padding-top: 30px">
+    {% if artista.biografia %}<p class="bloque-texto">{{ artista.biografia }}</p>{% endif %}
+
+    {% if personajes %}
+    <h3 class="sub-titulo">Personajes a los que da voz</h3>
+    <div>{% for p in personajes %}<span class="etiqueta" style="color: {{ p.color }}; border-color: {{ p.color }}">{{ p.nombre }}</span>{% endfor %}</div>
+    {% endif %}
+
+    {% if canciones %}
+    <h3 class="sub-titulo">Canciones</h3>
+    <div class="canciones">
+        {% for c in canciones %}
+        <div class="reveal" style="--i: {{ forloop.counter0 }}">
+            <article class="cancion" style="--c1: {{ c.personajes.all.0.color|default:'#ff4fa3' }}; --c2: {{ c.personajes.all.1.color|default:'#8b5cf6' }}">
+                <div class="portada"><span class="anio">{{ c.anio }}</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+                <div class="cuerpo">
+                    <h3>{{ c.titulo }}</h3>
+                    <span class="album">{% if c.album %}{{ c.album }}{% else %}Sencillo{% endif %}</span>
+                    <div class="pie"><a class="btn btn-primario btn-chico" href="{{ c.enlace_escuchar }}" target="_blank" rel="noopener">▶ Escuchar</a></div>
+                </div>
+            </article>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if not artista.biografia and not personajes and not canciones %}
+    <p class="vacio">Todavía no hay más información sobre esta artista.</p>
+    {% endif %}
+</section>
+{% endblock %}

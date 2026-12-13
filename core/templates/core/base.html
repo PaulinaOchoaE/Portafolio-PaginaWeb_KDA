@@ -1,0 +1,68 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}K/DA · Historia, integrantes, voces y música{% endblock %}</title>
+    <meta name="description" content="{% block descripcion %}Todo sobre K/DA, el grupo virtual de K-pop de League of Legends: su historia, sus integrantes, las voces detrás de cada personaje y su música.{% endblock %}">
+    <meta name="theme-color" content="#07050f">
+    <script>document.documentElement.className += ' js';</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'core/css/kda.css' %}">
+</head>
+<body>
+    <div class="progreso" id="progreso" aria-hidden="true"></div>
+    <div class="luz" id="luz" aria-hidden="true"></div>
+    <canvas id="fondo" aria-hidden="true"></canvas>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="cabecera">
+        {% with seccion=request.resolver_match.url_name %}
+        <nav class="nav" aria-label="Principal">
+            <a href="{% url 'core:inicio' %}" class="logo">K/DA</a>
+            <button type="button" class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="menu" id="menu">
+                <li><a href="{% url 'core:inicio' %}" class="{% if seccion == 'inicio' %}activo{% endif %}">Inicio</a></li>
+                <li><a href="{% url 'core:historia' %}" class="{% if seccion == 'historia' %}activo{% endif %}">Historia</a></li>
+                <li><a href="{% url 'core:personajes' %}" class="{% if seccion == 'personajes' %}activo{% endif %}">Personajes</a></li>
+                <li><a href="{% url 'core:canciones' %}" class="{% if seccion == 'canciones' %}activo{% endif %}">Canciones</a></li>
+                <li><a href="{% url 'core:artistas' %}" class="{% if seccion == 'artistas' or seccion == 'artista_detalle' %}activo{% endif %}">Artistas</a></li>
+                <li class="destacado"><a href="{% url 'core:quiz' %}">¿Quién eres?</a></li>
+            </ul>
+        </nav>
+        {% endwith %}
+    </header>
+
+    <main id="contenido">
+        {% block contenido %}{% endblock %}
+    </main>
+
+    <footer class="pie-sitio">
+        <a href="{% url 'core:inicio' %}" class="logo">K/DA</a>
+        <nav aria-label="Pie de página">
+            <a href="{% url 'core:historia' %}">Historia</a>
+            <a href="{% url 'core:personajes' %}">Personajes</a>
+            <a href="{% url 'core:canciones' %}">Canciones</a>
+            <a href="{% url 'core:artistas' %}">Artistas</a>
+            <a href="{% url 'core:quiz' %}">Quiz</a>
+        </nav>
+        <p>Sitio de fans, no oficial. K/DA y League of Legends son propiedad de Riot Games.</p>
+        <p>© {% now "Y" %}</p>
+    </footer>
+
+    <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <div class="modal-fondo" data-cerrar></div>
+        <div class="modal-caja" id="modal-caja">
+            <button type="button" class="modal-x" data-cerrar aria-label="Cerrar">✕</button>
+            <div id="modal-contenido"></div>
+        </div>
+    </div>
+
+    {% block datos %}{% endblock %}
+    <script src="{% static 'core/js/kda.js' %}" defer></script>
+</body>
+</html>

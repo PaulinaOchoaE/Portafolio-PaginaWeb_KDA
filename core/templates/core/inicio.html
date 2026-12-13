@@ -1,0 +1,120 @@
+{% extends 'core/base.html' %}
+
+{% block contenido %}
+<section class="contenedor hero">
+    <div class="hero-texto">
+        <p class="etiqueta-sup">Grupo virtual de K-pop · League of Legends</p>
+        <h1 class="glitch" data-text="K/DA">K/DA</h1>
+        <p class="escribe" aria-live="off"><span data-frases="{{ titulos_cinta|join:'|' }}"></span><i class="cursor" aria-hidden="true"></i></p>
+        <p class="intro">
+            Cuatro campeonas de <em>League of Legends</em> convertidas en estrellas del pop.
+            Nacieron en el Mundial 2018, conquistaron el mundo con POP/STARS y en 2026
+            regresaron después de seis años.
+        </p>
+        <div class="acciones">
+            <a class="btn btn-primario" href="{% url 'core:personajes' %}">Conocer a las integrantes</a>
+            <a class="btn btn-fantasma" href="{% url 'core:quiz' %}">¿Quién eres tú? ✨</a>
+        </div>
+    </div>
+
+    {% if integrantes %}
+    <div class="hero-escena" id="escena">
+        <div class="escenario">
+            <img class="foto" id="esc-img" alt="">
+            <span class="letra" id="esc-letra" aria-hidden="true">{{ integrantes.0.nombre|slice:":1" }}</span>
+            <div class="info">
+                <small id="esc-rol">{{ integrantes.0.rol }}</small>
+                <strong id="esc-nombre">{{ integrantes.0.nombre }}</strong>
+                <span class="voz-linea" id="esc-voz"></span>
+                <button type="button" class="btn btn-fantasma btn-chico" id="esc-mas" data-personaje="{{ integrantes.0.pk }}">Conocer más</button>
+            </div>
+        </div>
+        <div class="selector" role="group" aria-label="Elige una integrante">
+            {% for p in integrantes %}
+                <button type="button" class="orbe" style="--c: {{ p.color }}" data-id="{{ p.pk }}" aria-pressed="false" aria-label="{{ p.nombre }}">{{ p.nombre|slice:":1" }}</button>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</section>
+
+{% if titulos_cinta %}
+<div class="cinta" aria-hidden="true">
+    <div class="cinta-pista">
+        {% for i in "12" %}{% for t in titulos_cinta %}<span>{{ t }}</span><i>✦</i>{% endfor %}{% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<section class="contenedor seccion">
+    <div class="stats">
+        <div class="stat reveal" style="--i: 0"><b data-contar="{{ stats.anios }}">{{ stats.anios }}</b><span>años desde el debut</span></div>
+        <div class="stat reveal" style="--i: 1"><b data-contar="{{ stats.personajes }}">{{ stats.personajes }}</b><span>personajes</span></div>
+        <div class="stat reveal" style="--i: 2"><b data-contar="{{ stats.canciones }}">{{ stats.canciones }}</b><span>canciones</span></div>
+        <div class="stat reveal" style="--i: 3"><b data-contar="{{ stats.voces }}">{{ stats.voces }}</b><span>artistas y voces</span></div>
+    </div>
+</section>
+
+<section class="contenedor seccion" style="padding-top: 20px">
+    <div class="seccion-cab reveal">
+        <p class="etiqueta-sup">Las estrellas</p>
+        <h2 class="titulo">Conoce a K/DA</h2>
+        <p class="bajada">Toca un cartel para ver quién les da voz y en qué canciones aparecen.</p>
+    </div>
+    <div class="carteles">
+        {% for p in personajes %}{% include 'core/_poster.html' %}
+        {% empty %}<p class="vacio">Aún no hay personajes. Agrégalos desde el panel de administración.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="contenedor seccion">
+    <div class="seccion-cab reveal">
+        <p class="etiqueta-sup">Música</p>
+        <h2 class="titulo">Canciones destacadas</h2>
+    </div>
+    <div class="canciones">
+        {% for c in canciones %}{% include 'core/_cancion.html' %}
+        {% empty %}<p class="vacio">Aún no hay canciones destacadas. Marca alguna como "destacada" en el panel.</p>
+        {% endfor %}
+    </div>
+    <p class="acciones"><a class="btn btn-fantasma" href="{% url 'core:canciones' %}">Ver todas las canciones →</a></p>
+</section>
+
+{% if hitos_recientes %}
+<section class="contenedor seccion">
+    <div class="seccion-cab reveal">
+        <p class="etiqueta-sup">Lo último</p>
+        <h2 class="titulo">El regreso de 2026</h2>
+    </div>
+    <div class="canciones">
+        {% for h in hitos_recientes %}
+        <div class="reveal" style="--i: {{ forloop.counter0 }}">
+            <article class="cancion" style="--c1: var(--accent)">
+                <div class="cuerpo" style="padding-top: 22px">
+                    <span class="album" style="color: var(--accent); font-weight: 600">{% if h.etiqueta %}{{ h.etiqueta }}{% else %}{{ h.fecha|date:"j M Y" }}{% endif %}</span>
+                    <h3>{{ h.titulo }}</h3>
+                    <p class="resumen">{{ h.descripcion }}</p>
+                </div>
+            </article>
+        </div>
+        {% endfor %}
+    </div>
+    <p class="acciones"><a class="btn btn-fantasma" href="{% url 'core:historia' %}">Ver la historia completa →</a></p>
+</section>
+{% endif %}
+
+<section class="contenedor seccion">
+    <div class="banner reveal">
+        <p class="etiqueta-sup">Quiz</p>
+        <h2>¿Qué integrante de K/DA eres?</h2>
+        <p>Responde seis preguntas rápidas y descubre si tu energía es de Ahri, Akali, Evelynn o Kai'Sa.</p>
+        <a class="btn btn-primario" href="{% url 'core:quiz' %}">Empezar el quiz</a>
+    </div>
+</section>
+{% endblock %}
+
+{% block datos %}
+{{ personajes_json|json_script:"datos-personajes" }}
+{{ canciones_json|json_script:"datos-canciones" }}
+{% endblock %}

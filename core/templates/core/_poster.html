@@ -1,0 +1,12 @@
+<div class="reveal" style="--i: {{ forloop.counter0 }}">
+    <button type="button" class="poster" style="--c: {{ p.color }}" data-tilt data-personaje="{{ p.pk }}" aria-label="Ver detalles de {{ p.nombre }}">
+        {% if p.imagen_url %}<img src="{{ p.imagen_url }}" alt="" loading="lazy">{% else %}<span class="letra" aria-hidden="true">{{ p.nombre|slice:":1" }}</span>{% endif %}
+        <span class="brillo" aria-hidden="true"></span>
+        <span class="datos">
+            <small>{{ p.rol|default:"Personaje" }}</small>
+            <strong>{{ p.nombre }}</strong>
+            <span class="voz" data-voz="{{ p.pk }}">{% for v in p.artistas.all %}{{ v.nombre }}{% if not forloop.last %} · {% endif %}{% endfor %}</span>
+            <span class="ver">Ver detalles →</span>
+        </span>
+    </button>
+</div>

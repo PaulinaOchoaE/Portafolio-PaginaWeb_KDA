@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+
+{% block titulo %}¿Qué integrante de K/DA eres? · Quiz{% endblock %}
+{% block descripcion %}Responde seis preguntas y descubre si eres Ahri, Akali, Evelynn o Kai'Sa.{% endblock %}
+
+{% block contenido %}
+<section class="contenedor pagina-cab" style="text-align: center">
+    <p class="etiqueta-sup">Quiz</p>
+    <h2 class="titulo">¿Qué integrante de K/DA eres?</h2>
+    <p class="bajada" style="margin-inline: auto">Seis preguntas, cuatro posibles estrellas. Contesta con lo primero que sientas.</p>
+</section>
+
+<section class="contenedor seccion" style="padding-top: 40px">
+    <div class="quiz">
+        <div class="quiz-caja" id="quiz" aria-live="polite">
+            <noscript><p class="vacio">El quiz necesita JavaScript para funcionar.</p></noscript>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block datos %}
+{{ personajes_json|json_script:"datos-personajes" }}
+{% endblock %}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chaeyoung · K/DA</title>
+    <meta name="description" content="Integrante de TWICE. Cantó en I&#x27;LL SHOW YOU, el solo de Ahri en ALL OUT.">
+    <meta name="theme-color" content="#07050f">
+    <script>document.documentElement.className += ' js';</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../static/core/css/kda.css">
+</head>
+<body>
+    <div class="progreso" id="progreso" aria-hidden="true"></div>
+    <div class="luz" id="luz" aria-hidden="true"></div>
+    <canvas id="fondo" aria-hidden="true"></canvas>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="cabecera">
+        
+        <nav class="nav" aria-label="Principal">
+            <a href="../../index.html" class="logo">K/DA</a>
+            <button type="button" class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="menu" id="menu">
+                <li><a href="../../index.html" class="">Inicio</a></li>
+                <li><a href="../../historia/index.html" class="">Historia</a></li>
+                <li><a href="../../personajes/index.html" class="">Personajes</a></li>
+                <li><a href="../../canciones/index.html" class="">Canciones</a></li>
+                <li><a href="../../artistas/index.html" class="activo">Artistas</a></li>
+                <li class="destacado"><a href="../../quiz/index.html">¿Quién eres?</a></li>
+            </ul>
+        </nav>
+        
+    </header>
+
+    <main id="contenido">
+        
+<section class="contenedor" style="padding-top: 40px">
+    <a class="volver" href="../../artistas/index.html">← Todas las artistas</a>
+    <div class="ficha" style="padding-top: 20px; --c1: #8b5cf6">
+        <span class="avatar">C</span>
+        <div>
+            <h1>Chaeyoung</h1>
+            <p class="meta">TWICE · Corea del Sur</p>
+        </div>
+    </div>
+</section>
+
+<section class="contenedor seccion" style="padding-top: 30px">
+    <p class="bloque-texto">Integrante de TWICE. Cantó en I&#x27;LL SHOW YOU, el solo de Ahri en ALL OUT.</p>
+
+    
+
+    
+    <h3 class="sub-titulo">Canciones</h3>
+    <div class="canciones">
+        
+        <div class="reveal" style="--i: 0">
+            <article class="cancion" style="--c1: #ff4fa3; --c2: #8b5cf6">
+                <div class="portada"><span class="anio">2020</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+                <div class="cuerpo">
+                    <h3>I&#x27;LL SHOW YOU</h3>
+                    <span class="album">ALL OUT (EP)</span>
+                    <div class="pie"><a class="btn btn-primario btn-chico" href="https://youtu.be/WW1BpABbzHs" target="_blank" rel="noopener">▶ Escuchar</a></div>
+                </div>
+            </article>
+        </div>
+        
+    </div>
+    
+
+    
+</section>
+
+    </main>
+
+    <footer class="pie-sitio">
+        <a href="../../index.html" class="logo">K/DA</a>
+        <nav aria-label="Pie de página">
+            <a href="../../historia/index.html">Historia</a>
+            <a href="../../personajes/index.html">Personajes</a>
+            <a href="../../canciones/index.html">Canciones</a>
+            <a href="../../artistas/index.html">Artistas</a>
+            <a href="../../quiz/index.html">Quiz</a>
+        </nav>
+        <p>Sitio de fans, no oficial. K/DA y League of Legends son propiedad de Riot Games.</p>
+        <p>© 2026</p>
+    </footer>
+
+    <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <div class="modal-fondo" data-cerrar></div>
+        <div class="modal-caja" id="modal-caja">
+            <button type="button" class="modal-x" data-cerrar aria-label="Cerrar">✕</button>
+            <div id="modal-contenido"></div>
+        </div>
+    </div>
+
+    
+    <script src="../../static/core/js/kda.js" defer></script>
+</body>
+</html>

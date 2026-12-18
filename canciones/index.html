@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Canciones · K/DA</title>
+    <meta name="description" content="Toda la música de K/DA: POP/STARS, el EP ALL OUT y el EP FIRESTARTER, con las voces de cada canción.">
+    <meta name="theme-color" content="#07050f">
+    <script>document.documentElement.className += ' js';</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/core/css/kda.css">
+</head>
+<body>
+    <div class="progreso" id="progreso" aria-hidden="true"></div>
+    <div class="luz" id="luz" aria-hidden="true"></div>
+    <canvas id="fondo" aria-hidden="true"></canvas>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="cabecera">
+        
+        <nav class="nav" aria-label="Principal">
+            <a href="../index.html" class="logo">K/DA</a>
+            <button type="button" class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="menu" id="menu">
+                <li><a href="../index.html" class="">Inicio</a></li>
+                <li><a href="../historia/index.html" class="">Historia</a></li>
+                <li><a href="../personajes/index.html" class="">Personajes</a></li>
+                <li><a href="../canciones/index.html" class="activo">Canciones</a></li>
+                <li><a href="../artistas/index.html" class="">Artistas</a></li>
+                <li class="destacado"><a href="../quiz/index.html">¿Quién eres?</a></li>
+            </ul>
+        </nav>
+        
+    </header>
+
+    <main id="contenido">
+        
+<section class="contenedor pagina-cab">
+    <p class="etiqueta-sup">Discografía</p>
+    <h2 class="titulo">Canciones</h2>
+    <p class="bajada">De POP/STARS a FIRESTARTER. Filtra por año o personaje, o busca por título, álbum o artista.</p>
+</section>
+
+<section class="contenedor seccion" style="padding-top: 40px">
+    <div class="barra">
+        <label class="buscador">
+            <span class="oculto">Buscar</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="buscar" placeholder="Buscar canción, álbum o artista" autocomplete="off">
+        </label>
+        <div class="barra-grupo" role="group" aria-label="Filtrar por año">
+            <span>Año:</span>
+            <button type="button" class="chip" aria-pressed="true" data-filtro="anio" data-valor="todas">Todos</button>
+            <button type="button" class="chip" aria-pressed="false" data-filtro="anio" data-valor="2018">2018</button><button type="button" class="chip" aria-pressed="false" data-filtro="anio" data-valor="2020">2020</button><button type="button" class="chip" aria-pressed="false" data-filtro="anio" data-valor="2026">2026</button>
+        </div>
+        <div class="barra-grupo" role="group" aria-label="Filtrar por personaje">
+            <span>Personaje:</span>
+            <button type="button" class="chip" aria-pressed="true" data-filtro="pj" data-valor="todas">Todos</button>
+            <button type="button" class="chip" aria-pressed="false" data-filtro="pj" data-valor="1">Ahri</button><button type="button" class="chip" aria-pressed="false" data-filtro="pj" data-valor="2">Akali</button><button type="button" class="chip" aria-pressed="false" data-filtro="pj" data-valor="3">Evelynn</button><button type="button" class="chip" aria-pressed="false" data-filtro="pj" data-valor="4">Kai&#x27;Sa</button><button type="button" class="chip" aria-pressed="false" data-filtro="pj" data-valor="5">Seraphine</button>
+        </div>
+    </div>
+    <p class="contador" id="cuenta" aria-live="polite"></p>
+
+    <div class="canciones">
+        <div class="item reveal" style="--i: 0"
+     data-anio="2018"
+     data-pj="1 2 3 4"
+     data-q="POP/STARS  Jaira Burns Madison Beer Miyeon Soyeon ">
+    <article class="cancion" style="--c1: #ff4fa3; --c2: #b266ff">
+        <div class="portada">
+            <img src="https://i.pinimg.com/1200x/bd/c3/45/bdc345a0ef21e841155c149d1173154f.jpg" alt="" loading="lazy">
+            <span class="anio">2018</span>
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="cuerpo">
+            <h3>POP/STARS</h3>
+            <span class="album">Sencillo</span>
+            <p class="resumen">La canción del debut. Se presentó en la ceremonia de apertura del Mundial 2018 en Incheon con una actuación de realidad aumentada junto a sus cuatro voces reales.</p>
+            <div class="puntos">
+                <span class="punto" style="--c: #ff4fa3">Ahri</span><span class="punto" style="--c: #b266ff">Akali</span><span class="punto" style="--c: #ff3b5c">Evelynn</span><span class="punto" style="--c: #38bdf8">Kai&#x27;Sa</span>
+            </div>
+            <div class="pie">
+                <button type="button" class="btn btn-fantasma btn-chico" data-cancion="1">Detalles</button>
+                <a class="btn btn-primario btn-chico" href="https://youtu.be/UOxkGD8qRB4" target="_blank" rel="noopener">▶ Escuchar</a>
+            </div>
+        </div>
+    </article>
+</div>
+
+        <div class="item reveal" style="--i: 1"
+     data-anio="2020"
+     data-pj="1 2 3 4 5"
+     data-q="MORE ALL OUT (EP) Jaira Burns Lexie Liu Madison Beer Miyeon Soyeon ">
+    <article class="cancion" style="--c1: #ff4fa3; --c2: #b266ff">
+        <div class="portada">
+            <img src="https://i.pinimg.com/1200x/0d/6c/a0/0d6ca055c43a43c64dcd153d4e2b4ed9.jpg" alt="" loading="lazy">
+            <span class="anio">2020</span>
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="cuerpo">
+            <h3>MORE</h3>
+            <span class="album">ALL OUT (EP)</span>
+            <p class="resumen">El tema grupal donde K/DA presenta a Seraphine. Estrenó video el 28 de octubre de 2020 y está cantado en tres idiomas.</p>
+            <div class="puntos">
+                <span class="punto" style="--c: #ff4fa3">Ahri</span><span class="punto" style="--c: #b266ff">Akali</span><span class="punto" style="--c: #ff3b5c">Evelynn</span><span class="punto" style="--c: #38bdf8">Kai&#x27;Sa</span><span class="punto" style="--c: #fbbf24">Seraphine</span>
+            </div>
+            <div class="pie">
+                <button type="button" class="btn btn-fantasma btn-chico" data-cancion="3">Detalles</button>
+                <a class="btn btn-primario btn-chico" href="https://youtu.be/3VTkBuxU4yk" target="_blank" rel="noopener">▶ Escuchar</a>
+            </div>
+        </div>
+    </article>
+</div>
+
+        <div class="item reveal" style="--i: 2"
+     data-anio="2026"
+     data-pj="1 2 3 4"
+     data-q="FIRESTARTER FIRESTARTER (EP) Mimi Webb Miyeon Sophie Powers Soyeon ">
+    <article class="cancion" style="--c1: #ff4fa3; --c2: #b266ff">
+        <div class="portada">
+            <img src="https://i.pinimg.com/736x/bc/ea/62/bcea62f51824757df5df2e02a0e2d86c.jpg" alt="" loading="lazy">
+            <span class="anio">2026</span>
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="cuerpo">
+            <h3>FIRESTARTER</h3>
+            <span class="album">FIRESTARTER (EP)</span>
+            <p class="resumen">El sencillo del regreso, seis años después. Video animado en colaboración con Fortiche, el estudio de Arcane, y nuevas voces para Evelynn y Kai&#x27;Sa.</p>
+            <div class="puntos">
+                <span class="punto" style="--c: #ff4fa3">Ahri</span><span class="punto" style="--c: #b266ff">Akali</span><span class="punto" style="--c: #ff3b5c">Evelynn</span><span class="punto" style="--c: #38bdf8">Kai&#x27;Sa</span>
+            </div>
+            <div class="pie">
+                <button type="button" class="btn btn-fantasma btn-chico" data-cancion="7">Detalles</button>
+                <a class="btn btn-primario btn-chico" href="https://youtu.be/Mmw-PpWhKFg" target="_blank" rel="noopener">▶ Escuchar</a>
+            </div>
+        </div>
+    </article>
+</div>
+
+        <div class="item reveal" style="--i: 3"
+     data-anio="2020"
+     data-pj="1 2 3 4"
+     data-q="THE BADDEST ALL OUT (EP) Bea Miller Miyeon Soyeon Wolftyla ">
+    <article class="cancion" style="--c1: #ff4fa3; --c2: #b266ff">
+        <div class="portada">
+            <img src="https://i.pinimg.com/736x/86/41/a0/8641a0aafef37ba26d8d9a1696114187.jpg" alt="" loading="lazy">
+            <span class="anio">2020</span>
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="cuerpo">
+            <h3>THE BADDEST</h3>
+            <span class="album">ALL OUT (EP)</span>
+            <p class="resumen">El regreso del grupo tras casi dos años, estrenado el 27 de agosto de 2020. Akali lleva la voz líder y abre la lista del EP.</p>
+            <div class="puntos">
+                <span class="punto" style="--c: #ff4fa3">Ahri</span><span class="punto" style="--c: #b266ff">Akali</span><span class="punto" style="--c: #ff3b5c">Evelynn</span><span class="punto" style="--c: #38bdf8">Kai&#x27;Sa</span>
+            </div>
+            <div class="pie">
+                <button type="button" class="btn btn-fantasma btn-chico" data-cancion="2">Detalles</button>
+                <a class="btn btn-primario btn-chico" href="https://youtu.be/RkID8_gnTxw" target="_blank" rel="noopener">▶ Escuchar</a>
+            </div>
+        </div>
+    </article>
+</div>
+
+        <div class="item reveal" style="--i: 4"
+     data-anio="2020"
+     data-pj="3"
+     data-q="VILLAIN ALL OUT (EP) Kim Petras Madison Beer ">
+    <article class="cancion" style="--c1: #ff3b5c; --c2: #8b5cf6">
+        <div class="portada">
+            <img src="https://i.pinimg.com/736x/09/e2/c2/09e2c29499e2188e6e82655f44f95c93.jpg" alt="" loading="lazy">
+            <span class="anio">2020</span>
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="cuerpo">
+            <h3>VILLAIN</h3>
+            <span class="album">ALL OUT (EP)</span>
+            <p class="resumen">El solo de Evelynn, con un tono más oscuro que el resto del EP. Madison Beer y Kim Petras ponen la voz.</p>
+            <div class="puntos">
+                <span class="punto" style="--c: #ff3b5c">Evelynn</span>
+            </div>
+            <div class="pie">
+                <button type="button" class="btn btn-fantasma btn-chico" data-cancion="4">Detalles</button>
+                <a class="btn btn-primario btn-chico" href="https://youtu.be/xoWxv2yZXLQ" target="_blank" rel="noopener">▶ Escuchar</a>
+            </div>
+        </div>
+    </article>
+</div>
+
+        <div class="item reveal" style="--i: 5"
+     data-anio="2020"
+     data-pj="4"
+     data-q="DRUM GO DUM ALL OUT (EP) Aluna Bekuh BOOM Wolftyla ">
+    <article class="cancion" style="--c1: #38bdf8; --c2: #8b5cf6">
+        <div class="portada">
+            <img src="https://i.pinimg.com/736x/2d/7e/7d/2d7e7d6d37adc72efc62fc15af317a94.jpg" alt="" loading="lazy">
+            <span class="anio">2020</span>
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="cuerpo">
+            <h3>DRUM GO DUM</h3>
+            <span class="album">ALL OUT (EP)</span>
+            <p class="resumen">El solo de Kai&#x27;Sa, con ritmo urbano y baile. Participan Aluna, Wolftyla y Bekuh BOOM.</p>
+            <div class="puntos">
+                <span class="punto" style="--c: #38bdf8">Kai&#x27;Sa</span>
+            </div>
+            <div class="pie">
+                <button type="button" class="btn btn-fantasma btn-chico" data-cancion="5">Detalles</button>
+                <a class="btn btn-primario btn-chico" href="https://youtu.be/E_PbH5y70Tc" target="_blank" rel="noopener">▶ Escuchar</a>
+            </div>
+        </div>
+    </article>
+</div>
+
+        <div class="item reveal" style="--i: 6"
+     data-anio="2020"
+     data-pj="1"
+     data-q="I&#x27;LL SHOW YOU ALL OUT (EP) Annika Wells Bekuh BOOM Chaeyoung Jihyo Nayeon Sana ">
+    <article class="cancion" style="--c1: #ff4fa3; --c2: #8b5cf6">
+        <div class="portada">
+            <img src="https://i.pinimg.com/1200x/d1/34/91/d13491065941e1369c02c27f837ec77e.jpg" alt="" loading="lazy">
+            <span class="anio">2020</span>
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="cuerpo">
+            <h3>I&#x27;LL SHOW YOU</h3>
+            <span class="album">ALL OUT (EP)</span>
+            <p class="resumen">El solo de Ahri y la canción que cierra el EP. Cuatro integrantes de TWICE ponen la voz, junto a Bekuh BOOM y Annika Wells.</p>
+            <div class="puntos">
+                <span class="punto" style="--c: #ff4fa3">Ahri</span>
+            </div>
+            <div class="pie">
+                <button type="button" class="btn btn-fantasma btn-chico" data-cancion="6">Detalles</button>
+                <a class="btn btn-primario btn-chico" href="https://youtu.be/WW1BpABbzHs" target="_blank" rel="noopener">▶ Escuchar</a>
+            </div>
+        </div>
+    </article>
+</div>
+
+        <div class="item reveal" style="--i: 7"
+     data-anio="2026"
+     data-pj="3 4"
+     data-q="WATCH ME FIRESTARTER (EP) Mimi Webb Sophie Powers ">
+    <article class="cancion" style="--c1: #ff3b5c; --c2: #38bdf8">
+        <div class="portada">
+            <img src="https://i.pinimg.com/736x/b4/7d/52/b47d52427872dc7dac8cd485ee9f350c.jpg" alt="" loading="lazy">
+            <span class="anio">2026</span>
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="cuerpo">
+            <h3>WATCH ME</h3>
+            <span class="album">FIRESTARTER (EP)</span>
+            <p class="resumen">Segunda canción del EP del regreso, con las dos nuevas voces del grupo: Sophie Powers y Mimi Webb.</p>
+            <div class="puntos">
+                <span class="punto" style="--c: #ff3b5c">Evelynn</span><span class="punto" style="--c: #38bdf8">Kai&#x27;Sa</span>
+            </div>
+            <div class="pie">
+                <button type="button" class="btn btn-fantasma btn-chico" data-cancion="8">Detalles</button>
+                <a class="btn btn-primario btn-chico" href="https://youtu.be/R-JywodifoE" target="_blank" rel="noopener">▶ Escuchar</a>
+            </div>
+        </div>
+    </article>
+</div>
+
+        <div class="item reveal" style="--i: 8"
+     data-anio="2026"
+     data-pj="1 2"
+     data-q="NEVER GOING BACK FIRESTARTER (EP) Miyeon Soyeon ">
+    <article class="cancion" style="--c1: #ff4fa3; --c2: #b266ff">
+        <div class="portada">
+            <img src="https://i.pinimg.com/736x/42/d9/d3/42d9d3fd847f22d81fa330b147ade05a.jpg" alt="" loading="lazy">
+            <span class="anio">2026</span>
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="cuerpo">
+            <h3>NEVER GOING BACK</h3>
+            <span class="album">FIRESTARTER (EP)</span>
+            <p class="resumen">Tercera canción del EP, a cargo de Miyeon y Soyeon como Ahri y Akali. Tiene visualizer oficial desde el 28 de octubre de 2026.</p>
+            <div class="puntos">
+                <span class="punto" style="--c: #ff4fa3">Ahri</span><span class="punto" style="--c: #b266ff">Akali</span>
+            </div>
+            <div class="pie">
+                <button type="button" class="btn btn-fantasma btn-chico" data-cancion="9">Detalles</button>
+                <a class="btn btn-primario btn-chico" href="https://youtu.be/WZpcuRYP26E" target="_blank" rel="noopener">▶ Escuchar</a>
+            </div>
+        </div>
+    </article>
+</div>
+
+        <div class="item reveal" style="--i: 9"
+     data-anio="2026"
+     data-pj="3"
+     data-q="GIRLS (con DJ Sona) FIRESTARTER (EP) Royal &amp; The Serpent Sophie Powers Sorana ">
+    <article class="cancion" style="--c1: #ff3b5c; --c2: #8b5cf6">
+        <div class="portada">
+            <img src="https://i.pinimg.com/736x/f8/da/63/f8da6348da48949032f59b4784104870.jpg" alt="" loading="lazy">
+            <span class="anio">2026</span>
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <div class="cuerpo">
+            <h3>GIRLS (con DJ Sona)</h3>
+            <span class="album">FIRESTARTER (EP)</span>
+            <p class="resumen">Cierre del EP, una colaboración con DJ Sona. Participan Sophie Powers, Sorana y Royal &amp; The Serpent.</p>
+            <div class="puntos">
+                <span class="punto" style="--c: #ff3b5c">Evelynn</span>
+            </div>
+            <div class="pie">
+                <button type="button" class="btn btn-fantasma btn-chico" data-cancion="10">Detalles</button>
+                <a class="btn btn-primario btn-chico" href="https://youtu.be/xl307wZk41E" target="_blank" rel="noopener">▶ Escuchar</a>
+            </div>
+        </div>
+    </article>
+</div>
+
+        
+    </div>
+    <p class="vacio oculto" id="vacio">No encontramos canciones con esos filtros.</p>
+</section>
+
+    </main>
+
+    <footer class="pie-sitio">
+        <a href="../index.html" class="logo">K/DA</a>
+        <nav aria-label="Pie de página">
+            <a href="../historia/index.html">Historia</a>
+            <a href="../personajes/index.html">Personajes</a>
+            <a href="../canciones/index.html">Canciones</a>
+            <a href="../artistas/index.html">Artistas</a>
+            <a href="../quiz/index.html">Quiz</a>
+        </nav>
+        <p>Sitio de fans, no oficial. K/DA y League of Legends son propiedad de Riot Games.</p>
+        <p>© 2026</p>
+    </footer>
+
+    <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <div class="modal-fondo" data-cerrar></div>
+        <div class="modal-caja" id="modal-caja">
+            <button type="button" class="modal-x" data-cerrar aria-label="Cerrar">✕</button>
+            <div id="modal-contenido"></div>
+        </div>
+    </div>
+
+    
+<script id="datos-personajes" type="application/json">""</script>
+<script id="datos-canciones" type="application/json">[{"id": 1, "titulo": "POP/STARS", "anio": 2018, "album": "", "descripcion": "La canci\u00f3n del debut. Se present\u00f3 en la ceremonia de apertura del Mundial 2018 en Incheon con una actuaci\u00f3n de realidad aumentada junto a sus cuatro voces reales.", "youtube": "UOxkGD8qRB4", "enlace": "https://youtu.be/UOxkGD8qRB4", "tiene_video": true, "artistas": [{"nombre": "Jaira Burns", "url": "/artistas/5/"}, {"nombre": "Madison Beer", "url": "/artistas/4/"}, {"nombre": "Miyeon", "url": "/artistas/2/"}, {"nombre": "Soyeon", "url": "/artistas/3/"}], "personajes": [{"nombre": "Ahri", "color": "#ff4fa3"}, {"nombre": "Akali", "color": "#b266ff"}, {"nombre": "Evelynn", "color": "#ff3b5c"}, {"nombre": "Kai'Sa", "color": "#38bdf8"}]}, {"id": 3, "titulo": "MORE", "anio": 2020, "album": "ALL OUT (EP)", "descripcion": "El tema grupal donde K/DA presenta a Seraphine. Estren\u00f3 video el 28 de octubre de 2020 y est\u00e1 cantado en tres idiomas.", "youtube": "3VTkBuxU4yk", "enlace": "https://youtu.be/3VTkBuxU4yk", "tiene_video": true, "artistas": [{"nombre": "Jaira Burns", "url": "/artistas/5/"}, {"nombre": "Lexie Liu", "url": "/artistas/8/"}, {"nombre": "Madison Beer", "url": "/artistas/4/"}, {"nombre": "Miyeon", "url": "/artistas/2/"}, {"nombre": "Soyeon", "url": "/artistas/3/"}], "personajes": [{"nombre": "Ahri", "color": "#ff4fa3"}, {"nombre": "Akali", "color": "#b266ff"}, {"nombre": "Evelynn", "color": "#ff3b5c"}, {"nombre": "Kai'Sa", "color": "#38bdf8"}, {"nombre": "Seraphine", "color": "#fbbf24"}]}, {"id": 7, "titulo": "FIRESTARTER", "anio": 2026, "album": "FIRESTARTER (EP)", "descripcion": "El sencillo del regreso, seis a\u00f1os despu\u00e9s. Video animado en colaboraci\u00f3n con Fortiche, el estudio de Arcane, y nuevas voces para Evelynn y Kai'Sa.", "youtube": "Mmw-PpWhKFg", "enlace": "https://youtu.be/Mmw-PpWhKFg", "tiene_video": true, "artistas": [{"nombre": "Mimi Webb", "url": "/artistas/7/"}, {"nombre": "Miyeon", "url": "/artistas/2/"}, {"nombre": "Sophie Powers", "url": "/artistas/6/"}, {"nombre": "Soyeon", "url": "/artistas/3/"}], "personajes": [{"nombre": "Ahri", "color": "#ff4fa3"}, {"nombre": "Akali", "color": "#b266ff"}, {"nombre": "Evelynn", "color": "#ff3b5c"}, {"nombre": "Kai'Sa", "color": "#38bdf8"}]}, {"id": 2, "titulo": "THE BADDEST", "anio": 2020, "album": "ALL OUT (EP)", "descripcion": "El regreso del grupo tras casi dos a\u00f1os, estrenado el 27 de agosto de 2020. Akali lleva la voz l\u00edder y abre la lista del EP.", "youtube": "RkID8_gnTxw", "enlace": "https://youtu.be/RkID8_gnTxw", "tiene_video": true, "artistas": [{"nombre": "Bea Miller", "url": "/artistas/10/"}, {"nombre": "Miyeon", "url": "/artistas/2/"}, {"nombre": "Soyeon", "url": "/artistas/3/"}, {"nombre": "Wolftyla", "url": "/artistas/11/"}], "personajes": [{"nombre": "Ahri", "color": "#ff4fa3"}, {"nombre": "Akali", "color": "#b266ff"}, {"nombre": "Evelynn", "color": "#ff3b5c"}, {"nombre": "Kai'Sa", "color": "#38bdf8"}]}, {"id": 4, "titulo": "VILLAIN", "anio": 2020, "album": "ALL OUT (EP)", "descripcion": "El solo de Evelynn, con un tono m\u00e1s oscuro que el resto del EP. Madison Beer y Kim Petras ponen la voz.", "youtube": "xoWxv2yZXLQ", "enlace": "https://youtu.be/xoWxv2yZXLQ", "tiene_video": true, "artistas": [{"nombre": "Kim Petras", "url": "/artistas/9/"}, {"nombre": "Madison Beer", "url": "/artistas/4/"}], "personajes": [{"nombre": "Evelynn", "color": "#ff3b5c"}]}, {"id": 5, "titulo": "DRUM GO DUM", "anio": 2020, "album": "ALL OUT (EP)", "descripcion": "El solo de Kai'Sa, con ritmo urbano y baile. Participan Aluna, Wolftyla y Bekuh BOOM.", "youtube": "E_PbH5y70Tc", "enlace": "https://youtu.be/E_PbH5y70Tc", "tiene_video": true, "artistas": [{"nombre": "Aluna", "url": "/artistas/12/"}, {"nombre": "Bekuh BOOM", "url": "/artistas/13/"}, {"nombre": "Wolftyla", "url": "/artistas/11/"}], "personajes": [{"nombre": "Kai'Sa", "color": "#38bdf8"}]}, {"id": 6, "titulo": "I'LL SHOW YOU", "anio": 2020, "album": "ALL OUT (EP)", "descripcion": "El solo de Ahri y la canci\u00f3n que cierra el EP. Cuatro integrantes de TWICE ponen la voz, junto a Bekuh BOOM y Annika Wells.", "youtube": "WW1BpABbzHs", "enlace": "https://youtu.be/WW1BpABbzHs", "tiene_video": true, "artistas": [{"nombre": "Annika Wells", "url": "/artistas/18/"}, {"nombre": "Bekuh BOOM", "url": "/artistas/13/"}, {"nombre": "Chaeyoung", "url": "/artistas/17/"}, {"nombre": "Jihyo", "url": "/artistas/14/"}, {"nombre": "Nayeon", "url": "/artistas/15/"}, {"nombre": "Sana", "url": "/artistas/16/"}], "personajes": [{"nombre": "Ahri", "color": "#ff4fa3"}]}, {"id": 8, "titulo": "WATCH ME", "anio": 2026, "album": "FIRESTARTER (EP)", "descripcion": "Segunda canci\u00f3n del EP del regreso, con las dos nuevas voces del grupo: Sophie Powers y Mimi Webb.", "youtube": "R-JywodifoE", "enlace": "https://youtu.be/R-JywodifoE", "tiene_video": true, "artistas": [{"nombre": "Mimi Webb", "url": "/artistas/7/"}, {"nombre": "Sophie Powers", "url": "/artistas/6/"}], "personajes": [{"nombre": "Evelynn", "color": "#ff3b5c"}, {"nombre": "Kai'Sa", "color": "#38bdf8"}]}, {"id": 9, "titulo": "NEVER GOING BACK", "anio": 2026, "album": "FIRESTARTER (EP)", "descripcion": "Tercera canci\u00f3n del EP, a cargo de Miyeon y Soyeon como Ahri y Akali. Tiene visualizer oficial desde el 28 de octubre de 2026.", "youtube": "WZpcuRYP26E", "enlace": "https://youtu.be/WZpcuRYP26E", "tiene_video": true, "artistas": [{"nombre": "Miyeon", "url": "/artistas/2/"}, {"nombre": "Soyeon", "url": "/artistas/3/"}], "personajes": [{"nombre": "Ahri", "color": "#ff4fa3"}, {"nombre": "Akali", "color": "#b266ff"}]}, {"id": 10, "titulo": "GIRLS (con DJ Sona)", "anio": 2026, "album": "FIRESTARTER (EP)", "descripcion": "Cierre del EP, una colaboraci\u00f3n con DJ Sona. Participan Sophie Powers, Sorana y Royal \u0026 The Serpent.", "youtube": "xl307wZk41E", "enlace": "https://youtu.be/xl307wZk41E", "tiene_video": true, "artistas": [{"nombre": "Royal \u0026 The Serpent", "url": "/artistas/20/"}, {"nombre": "Sophie Powers", "url": "/artistas/6/"}, {"nombre": "Sorana", "url": "/artistas/19/"}], "personajes": [{"nombre": "Evelynn", "color": "#ff3b5c"}]}]</script>
+
+    <script src="../static/core/js/kda.js" defer></script>
+</body>
+</html>

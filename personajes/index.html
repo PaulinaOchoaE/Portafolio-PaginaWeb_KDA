@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Personajes · K/DA</title>
+    <meta name="description" content="Ahri, Akali, Evelynn, Kai'Sa y Seraphine: los personajes de K/DA y las artistas que les dan voz.">
+    <meta name="theme-color" content="#07050f">
+    <script>document.documentElement.className += ' js';</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/core/css/kda.css">
+</head>
+<body>
+    <div class="progreso" id="progreso" aria-hidden="true"></div>
+    <div class="luz" id="luz" aria-hidden="true"></div>
+    <canvas id="fondo" aria-hidden="true"></canvas>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="cabecera">
+        
+        <nav class="nav" aria-label="Principal">
+            <a href="../index.html" class="logo">K/DA</a>
+            <button type="button" class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="menu" id="menu">
+                <li><a href="../index.html" class="">Inicio</a></li>
+                <li><a href="../historia/index.html" class="">Historia</a></li>
+                <li><a href="../personajes/index.html" class="activo">Personajes</a></li>
+                <li><a href="../canciones/index.html" class="">Canciones</a></li>
+                <li><a href="../artistas/index.html" class="">Artistas</a></li>
+                <li class="destacado"><a href="../quiz/index.html">¿Quién eres?</a></li>
+            </ul>
+        </nav>
+        
+    </header>
+
+    <main id="contenido">
+        
+<section class="contenedor pagina-cab">
+    <p class="etiqueta-sup">Las estrellas</p>
+    <h2 class="titulo">Personajes</h2>
+    <p class="bajada">Cada personaje existe en el juego, pero en K/DA su voz es de una artista real. Toca un cartel para ver los detalles.</p>
+</section>
+
+<section class="contenedor seccion" style="padding-top: 40px">
+    
+    <div class="barra">
+        <div class="barra-grupo" role="group" aria-label="Elegir etapa">
+            <span>Voz en:</span>
+            <button type="button" class="chip" aria-pressed="true" data-era="todas">Todas las etapas</button>
+            <button type="button" class="chip" aria-pressed="false" data-era="2018">2018</button><button type="button" class="chip" aria-pressed="false" data-era="2020">2020</button><button type="button" class="chip" aria-pressed="false" data-era="2026">2026</button>
+        </div>
+    </div>
+    
+
+    <div class="carteles">
+        <div class="reveal" style="--i: 0">
+    <button type="button" class="poster" style="--c: #ff4fa3" data-tilt data-personaje="1" aria-label="Ver detalles de Ahri">
+        <img src="../static/core/img/Ahri.jpg" alt="" loading="lazy">
+        <span class="brillo" aria-hidden="true"></span>
+        <span class="datos">
+            <small>Líder · Vocalista principal</small>
+            <strong>Ahri</strong>
+            <span class="voz" data-voz="1">Miyeon</span>
+            <span class="ver">Ver detalles →</span>
+        </span>
+    </button>
+</div>
+
+        <div class="reveal" style="--i: 1">
+    <button type="button" class="poster" style="--c: #b266ff" data-tilt data-personaje="2" aria-label="Ver detalles de Akali">
+        <img src="../static/core/img/Akali.jpg" alt="" loading="lazy">
+        <span class="brillo" aria-hidden="true"></span>
+        <span class="datos">
+            <small>Rapera · Bailarina</small>
+            <strong>Akali</strong>
+            <span class="voz" data-voz="2">Soyeon</span>
+            <span class="ver">Ver detalles →</span>
+        </span>
+    </button>
+</div>
+
+        <div class="reveal" style="--i: 2">
+    <button type="button" class="poster" style="--c: #ff3b5c" data-tilt data-personaje="3" aria-label="Ver detalles de Evelynn">
+        <img src="../static/core/img/Evelynn.jpg" alt="" loading="lazy">
+        <span class="brillo" aria-hidden="true"></span>
+        <span class="datos">
+            <small>Vocalista principal</small>
+            <strong>Evelynn</strong>
+            <span class="voz" data-voz="3">Madison Beer · Sophie Powers</span>
+            <span class="ver">Ver detalles →</span>
+        </span>
+    </button>
+</div>
+
+        <div class="reveal" style="--i: 3">
+    <button type="button" class="poster" style="--c: #38bdf8" data-tilt data-personaje="4" aria-label="Ver detalles de Kai&#x27;Sa">
+        <img src="../static/core/img/Kaisa.jpg" alt="" loading="lazy">
+        <span class="brillo" aria-hidden="true"></span>
+        <span class="datos">
+            <small>Vocalista · Bailarina</small>
+            <strong>Kai&#x27;Sa</strong>
+            <span class="voz" data-voz="4">Jaira Burns · Mimi Webb</span>
+            <span class="ver">Ver detalles →</span>
+        </span>
+    </button>
+</div>
+
+        <div class="reveal" style="--i: 4">
+    <button type="button" class="poster" style="--c: #fbbf24" data-tilt data-personaje="5" aria-label="Ver detalles de Seraphine">
+        <img src="../static/core/img/Seraphine.jpg" alt="" loading="lazy">
+        <span class="brillo" aria-hidden="true"></span>
+        <span class="datos">
+            <small>Invitada especial</small>
+            <strong>Seraphine</strong>
+            <span class="voz" data-voz="5">Lexie Liu</span>
+            <span class="ver">Ver detalles →</span>
+        </span>
+    </button>
+</div>
+
+        
+    </div>
+</section>
+
+    </main>
+
+    <footer class="pie-sitio">
+        <a href="../index.html" class="logo">K/DA</a>
+        <nav aria-label="Pie de página">
+            <a href="../historia/index.html">Historia</a>
+            <a href="../personajes/index.html">Personajes</a>
+            <a href="../canciones/index.html">Canciones</a>
+            <a href="../artistas/index.html">Artistas</a>
+            <a href="../quiz/index.html">Quiz</a>
+        </nav>
+        <p>Sitio de fans, no oficial. K/DA y League of Legends son propiedad de Riot Games.</p>
+        <p>© 2026</p>
+    </footer>
+
+    <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <div class="modal-fondo" data-cerrar></div>
+        <div class="modal-caja" id="modal-caja">
+            <button type="button" class="modal-x" data-cerrar aria-label="Cerrar">✕</button>
+            <div id="modal-contenido"></div>
+        </div>
+    </div>
+
+    
+<script id="datos-personajes" type="application/json">[{"id": 1, "nombre": "Ahri", "rol": "L\u00edder \u00b7 Vocalista principal", "color": "#ff4fa3", "descripcion": "La zorro de nueve colas de League of Legends, reinventada como la l\u00edder del grupo. En la historia de K/DA, Ahri decide dejar su carrera en solitario para formar el grupo con las dem\u00e1s. Es una de las dos voces principales.", "imagen": "../static/core/img/Ahri.jpg", "voces": [{"nombre": "Miyeon", "grupo": "(G)I-DLE", "periodo": "2018 \u2013 2026", "anios": [2018, 2020, 2026], "url": "/artistas/2/"}], "canciones": [{"titulo": "POP/STARS", "anio": 2018}, {"titulo": "MORE", "anio": 2020}, {"titulo": "FIRESTARTER", "anio": 2026}, {"titulo": "THE BADDEST", "anio": 2020}, {"titulo": "I'LL SHOW YOU", "anio": 2020}, {"titulo": "NEVER GOING BACK", "anio": 2026}]}, {"id": 2, "nombre": "Akali", "rol": "Rapera \u00b7 Bailarina", "color": "#b266ff", "descripcion": "La asesina rebelde del juego convertida en la rapera del grupo: mucha actitud, mucha energ\u00eda en el escenario y las partes de rap m\u00e1s fuertes. Lidera THE BADDEST.", "imagen": "../static/core/img/Akali.jpg", "voces": [{"nombre": "Soyeon", "grupo": "(G)I-DLE", "periodo": "2018 \u2013 2026", "anios": [2018, 2020, 2026], "url": "/artistas/3/"}], "canciones": [{"titulo": "POP/STARS", "anio": 2018}, {"titulo": "MORE", "anio": 2020}, {"titulo": "FIRESTARTER", "anio": 2026}, {"titulo": "THE BADDEST", "anio": 2020}, {"titulo": "NEVER GOING BACK", "anio": 2026}]}, {"id": 3, "nombre": "Evelynn", "rol": "Vocalista principal", "color": "#ff3b5c", "descripcion": "La seductora y misteriosa del grupo, con el estilo m\u00e1s oscuro y glamuroso. Comparte con Ahri el papel de voz principal y protagoniza VILLAIN. Su voz cambi\u00f3 en 2026.", "imagen": "../static/core/img/Evelynn.jpg", "voces": [{"nombre": "Madison Beer", "grupo": "", "periodo": "2018 \u2013 2020", "anios": [2018, 2020], "url": "/artistas/4/"}, {"nombre": "Sophie Powers", "grupo": "", "periodo": "2026", "anios": [2026], "url": "/artistas/6/"}], "canciones": [{"titulo": "POP/STARS", "anio": 2018}, {"titulo": "MORE", "anio": 2020}, {"titulo": "FIRESTARTER", "anio": 2026}, {"titulo": "THE BADDEST", "anio": 2020}, {"titulo": "VILLAIN", "anio": 2020}, {"titulo": "WATCH ME", "anio": 2026}, {"titulo": "GIRLS (con DJ Sona)", "anio": 2026}]}, {"id": 4, "nombre": "Kai'Sa", "rol": "Vocalista \u00b7 Bailarina", "color": "#38bdf8", "descripcion": "Del Vac\u00edo en el juego, aqu\u00ed es una cantante y bailarina de estilo moderno y urbano. Protagoniza DRUM GO DUM. Su voz cambi\u00f3 en 2026.", "imagen": "../static/core/img/Kaisa.jpg", "voces": [{"nombre": "Jaira Burns", "grupo": "", "periodo": "2018 \u2013 2020", "anios": [2018, 2020], "url": "/artistas/5/"}, {"nombre": "Mimi Webb", "grupo": "", "periodo": "2026", "anios": [2026], "url": "/artistas/7/"}], "canciones": [{"titulo": "POP/STARS", "anio": 2018}, {"titulo": "MORE", "anio": 2020}, {"titulo": "FIRESTARTER", "anio": 2026}, {"titulo": "THE BADDEST", "anio": 2020}, {"titulo": "DRUM GO DUM", "anio": 2020}, {"titulo": "WATCH ME", "anio": 2026}]}, {"id": 5, "nombre": "Seraphine", "rol": "Invitada especial", "color": "#fbbf24", "descripcion": "Cantante y compositora que Riot present\u00f3 en 2020 con perfiles propios en redes sociales. Se uni\u00f3 a K/DA en MORE y recibi\u00f3 su propio skin K/DA. En el regreso de 2026 el grupo vuelve como cuarteto, sin ella.", "imagen": "../static/core/img/Seraphine.jpg", "voces": [{"nombre": "Lexie Liu", "grupo": "", "periodo": "2020", "anios": [2020], "url": "/artistas/8/"}], "canciones": [{"titulo": "MORE", "anio": 2020}]}]</script>
+
+    <script src="../static/core/js/kda.js" defer></script>
+</body>
+</html>

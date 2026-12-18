@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Artistas · K/DA</title>
+    <meta name="description" content="Las artistas detrás de las voces de K/DA: Miyeon, Soyeon, Madison Beer, Jaira Burns, Sophie Powers, Mimi Webb y más.">
+    <meta name="theme-color" content="#07050f">
+    <script>document.documentElement.className += ' js';</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/core/css/kda.css">
+</head>
+<body>
+    <div class="progreso" id="progreso" aria-hidden="true"></div>
+    <div class="luz" id="luz" aria-hidden="true"></div>
+    <canvas id="fondo" aria-hidden="true"></canvas>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="cabecera">
+        
+        <nav class="nav" aria-label="Principal">
+            <a href="../index.html" class="logo">K/DA</a>
+            <button type="button" class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="menu" id="menu">
+                <li><a href="../index.html" class="">Inicio</a></li>
+                <li><a href="../historia/index.html" class="">Historia</a></li>
+                <li><a href="../personajes/index.html" class="">Personajes</a></li>
+                <li><a href="../canciones/index.html" class="">Canciones</a></li>
+                <li><a href="../artistas/index.html" class="activo">Artistas</a></li>
+                <li class="destacado"><a href="../quiz/index.html">¿Quién eres?</a></li>
+            </ul>
+        </nav>
+        
+    </header>
+
+    <main id="contenido">
+        
+<section class="contenedor pagina-cab">
+    <p class="etiqueta-sup">Detrás de las voces</p>
+    <h2 class="titulo">Artistas</h2>
+    <p class="bajada">Las cantantes y raperas que han dado vida a K/DA, de Corea del Sur a Estados Unidos.</p>
+</section>
+
+<section class="contenedor seccion" style="padding-top: 40px">
+    <div class="barra">
+        <label class="buscador">
+            <span class="oculto">Buscar</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="buscar" placeholder="Buscar artista o grupo" autocomplete="off">
+        </label>
+        
+        <div class="barra-grupo" role="group" aria-label="Filtrar por país">
+            <span>País:</span>
+            <button type="button" class="chip" aria-pressed="true" data-filtro="pais" data-valor="todas">Todos</button>
+            <button type="button" class="chip" aria-pressed="false" data-filtro="pais" data-valor="Alemania">Alemania</button><button type="button" class="chip" aria-pressed="false" data-filtro="pais" data-valor="Canadá">Canadá</button><button type="button" class="chip" aria-pressed="false" data-filtro="pais" data-valor="China">China</button><button type="button" class="chip" aria-pressed="false" data-filtro="pais" data-valor="Corea del Sur">Corea del Sur</button><button type="button" class="chip" aria-pressed="false" data-filtro="pais" data-valor="Estados Unidos">Estados Unidos</button><button type="button" class="chip" aria-pressed="false" data-filtro="pais" data-valor="Japón">Japón</button><button type="button" class="chip" aria-pressed="false" data-filtro="pais" data-valor="Mexico">Mexico</button><button type="button" class="chip" aria-pressed="false" data-filtro="pais" data-valor="Reino Unido">Reino Unido</button>
+        </div>
+        
+    </div>
+    <p class="contador" id="cuenta" aria-live="polite"></p>
+
+    <div class="artistas">
+        
+        <div class="item reveal" style="--i: 0" data-pais="Reino Unido" data-q="Aluna  Reino Unido">
+            <a class="artista" href="../artistas/12/index.html" style="--c1: #8b5cf6">
+                <span class="avatar">A</span>
+                <div>
+                    <h3>Aluna</h3>
+                    <p class="meta">Reino Unido</p>
+                </div>
+                <div>
+                    
+                    <span class="meta">1 canción</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="item reveal" style="--i: 1" data-pais="" data-q="Annika Wells  ">
+            <a class="artista" href="../artistas/18/index.html" style="--c1: #8b5cf6">
+                <span class="avatar">A</span>
+                <div>
+                    <h3>Annika Wells</h3>
+                    <p class="meta"></p>
+                </div>
+                <div>
+                    
+                    <span class="meta">1 canción</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="item reveal" style="--i: 2" data-pais="Estados Unidos" data-q="Bea Miller  Estados Unidos">
+            <a class="artista" href="../artistas/10/index.html" style="--c1: #8b5cf6">
+                <span class="avatar">B</span>
+                <div>
+                    <h3>Bea Miller</h3>
+                    <p class="meta">Estados Unidos</p>
+                </div>
+                <div>
+                    
+                    <span class="meta">1 canción</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="item reveal" style="--i: 3" data-pais="Estados Unidos" data-q="Bekuh BOOM  Estados Unidos">
+            <a class="artista" href="../artistas/13/index.html" style="--c1: #8b5cf6">
+                <span class="avatar">B</span>
+                <div>
+                    <h3>Bekuh BOOM</h3>
+                    <p class="meta">Estados Unidos</p>
+                </div>
+                <div>
+                    
+                    <span class="meta">2 canciones</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="item reveal" style="--i: 4" data-pais="Corea del Sur" data-q="Chaeyoung TWICE Corea del Sur">
+            <a class="artista" href="../artistas/17/index.html" style="--c1: #8b5cf6">
+                <span class="avatar">C</span>
+                <div>
+                    <h3>Chaeyoung</h3>
+                    <p class="meta">TWICE · Corea del Sur</p>
+                </div>
+                <div>
+                    
+                    <span class="meta">1 canción</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="item reveal" style="--i: 5" data-pais="Estados Unidos" data-q="Jaira Burns  Estados Unidos">
+            <a class="artista" href="../artistas/5/index.html" style="--c1: #38bdf8">
+                <span class="avatar">J</span>
+                <div>
+                    <h3>Jaira Burns</h3>
+                    <p class="meta">Estados Unidos</p>
+                </div>
+                <div>
+                    <span class="etiqueta">Kai&#x27;Sa</span>
+                    <span class="meta">2 canciones</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="item reveal" style="--i: 6" data-pais="Corea del Sur" data-q="Jihyo TWICE Corea del Sur">
+            <a class="artista" href="../artistas/14/index.html" style="--c1: #8b5cf6">
+                <span class="avatar">J</span>
+                <div>
+                    <h3>Jihyo</h3>
+                    <p class="meta">TWICE · Corea del Sur</p>
+                </div>
+                <div>
+                    
+                    <span class="meta">1 canción</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="item reveal" style="--i: 7" data-pais="Alemania" data-q="Kim Petras  Alemania">
+            <a class="artista" href="../artistas/9/index.html" style="--c1: #8b5cf6">
+                <span class="avatar">K</span>
+                <div>
+                    <h3>Kim Petras</h3>
+                    <p class="meta">Alemania</p>
+                </div>
+                <div>
+                    
+                    <span class="meta">1 canción</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="item reveal" style="--i: 8" data-pais="China" data-q="Lexie Liu  China">
+            <a class="artista" href="../artistas/8/index.html" style="--c1: #fbbf24">
+                <span class="avatar">L</span>
+                <div>
+                    <h3>Lexie Liu</h3>
+                    <p class="meta">China</p>
+                </div>
+                <div>
+                    <span class="etiqueta">Seraphine</span>
+                    <span class="meta">1 canción</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="item reveal" style="--i: 9" data-pais="Estados Unidos" data-q="Madison Beer  Estados Unidos">
+            <a class="artista" href="../artistas/4/index.html" style="--c1: #ff3b5c">
+                <span class="avatar">M</span>
+                <div>
+                    <h3>Madison Beer</h3>
+                    <p class="meta">Estados Unidos</p>
+                </div>
+                <div>
+                    <span class="etiqueta">Evelynn</span>
+                    <span class="meta">3 canciones</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="item reveal" style="--i: 10" data-pais="Reino Unido" data-q="Mimi Webb  Reino Unido">
+            <a class="artista" href="../artistas/7/index.html" style="--c1: #38bdf8">
+                <span class="avatar">M</span>
+                <div>
+                    <h3>Mimi Webb</h3>
+                    <p class="meta">Reino Unido</p>
+                </div>
+                <div>
+                    <span class="etiqueta">Kai&#x27;Sa</span>
+                    <span class="meta">2 canciones</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="item reveal" style="--i: 11" data-pais="Corea del Sur" data-q="Miyeon (G)I-DLE Corea del Sur">
+            <a class="artista" href="../artistas/2/index.html" style="--c1: #ff4fa3">
+                <span class="avatar">M</span>
+                <div>
+                    <h3>Miyeon</h3>
+                    <p class="meta">(G)I-DLE · Corea del Sur</p>
+                </div>
+                <div>
+                    <span class="etiqueta">Ahri</span>
+                    <span class="meta">5 canciones</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="item reveal" style="--i: 12" data-pais="Corea del Sur" data-q="Nayeon TWICE Corea del Sur">
+            <a class="artista" href="../artistas/15/index.html" style="--c1: #8b5cf6">
+                <span class="avatar">N</span>
+                <div>
+                    <h3>Nayeon</h3>
+                    <p class="meta">TWICE · Corea del Sur</p>
+                </div>
+                <div>
+                    
+                    <span class="meta">1 canción</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="item reveal" style="--i: 13" data-pais="Estados Unidos" data-q="Royal &amp; The Serpent  Estados Unidos">
+            <a class="artista" href="../artistas/20/index.html" style="--c1: #8b5cf6">
+                <span class="avatar">R</span>
+                <div>
+                    <h3>Royal &amp; The Serpent</h3>
+                    <p class="meta">Estados Unidos</p>
+                </div>
+                <div>
+                    
+                    <span class="meta">1 canción</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="item reveal" style="--i: 14" data-pais="Japón" data-q="Sana TWICE Japón">
+            <a class="artista" href="../artistas/16/index.html" style="--c1: #8b5cf6">
+                <span class="avatar">S</span>
+                <div>
+                    <h3>Sana</h3>
+                    <p class="meta">TWICE · Japón</p>
+                </div>
+                <div>
+                    
+                    <span class="meta">1 canción</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="item reveal" style="--i: 15" data-pais="Canadá" data-q="Sophie Powers  Canadá">
+            <a class="artista" href="../artistas/6/index.html" style="--c1: #ff3b5c">
+                <span class="avatar">S</span>
+                <div>
+                    <h3>Sophie Powers</h3>
+                    <p class="meta">Canadá</p>
+                </div>
+                <div>
+                    <span class="etiqueta">Evelynn</span>
+                    <span class="meta">3 canciones</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="item reveal" style="--i: 16" data-pais="" data-q="Sorana  ">
+            <a class="artista" href="../artistas/19/index.html" style="--c1: #8b5cf6">
+                <span class="avatar">S</span>
+                <div>
+                    <h3>Sorana</h3>
+                    <p class="meta"></p>
+                </div>
+                <div>
+                    
+                    <span class="meta">1 canción</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="item reveal" style="--i: 17" data-pais="Corea del Sur" data-q="Soyeon (G)I-DLE Corea del Sur">
+            <a class="artista" href="../artistas/3/index.html" style="--c1: #b266ff">
+                <span class="avatar">S</span>
+                <div>
+                    <h3>Soyeon</h3>
+                    <p class="meta">(G)I-DLE · Corea del Sur</p>
+                </div>
+                <div>
+                    <span class="etiqueta">Akali</span>
+                    <span class="meta">5 canciones</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="item reveal" style="--i: 18" data-pais="" data-q="Wolftyla  ">
+            <a class="artista" href="../artistas/11/index.html" style="--c1: #8b5cf6">
+                <span class="avatar">W</span>
+                <div>
+                    <h3>Wolftyla</h3>
+                    <p class="meta"></p>
+                </div>
+                <div>
+                    
+                    <span class="meta">2 canciones</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="item reveal" style="--i: 19" data-pais="Mexico" data-q="paulina  Mexico">
+            <a class="artista" href="../artistas/1/index.html" style="--c1: #8b5cf6">
+                <span class="avatar">P</span>
+                <div>
+                    <h3>paulina</h3>
+                    <p class="meta">Mexico</p>
+                </div>
+                <div>
+                    
+                    <span class="meta">0 canciones</span>
+                </div>
+            </a>
+        </div>
+        
+    </div>
+    <p class="vacio oculto" id="vacio">No encontramos artistas con esos filtros.</p>
+</section>
+
+    </main>
+
+    <footer class="pie-sitio">
+        <a href="../index.html" class="logo">K/DA</a>
+        <nav aria-label="Pie de página">
+            <a href="../historia/index.html">Historia</a>
+            <a href="../personajes/index.html">Personajes</a>
+            <a href="../canciones/index.html">Canciones</a>
+            <a href="../artistas/index.html">Artistas</a>
+            <a href="../quiz/index.html">Quiz</a>
+        </nav>
+        <p>Sitio de fans, no oficial. K/DA y League of Legends son propiedad de Riot Games.</p>
+        <p>© 2026</p>
+    </footer>
+
+    <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <div class="modal-fondo" data-cerrar></div>
+        <div class="modal-caja" id="modal-caja">
+            <button type="button" class="modal-x" data-cerrar aria-label="Cerrar">✕</button>
+            <div id="modal-contenido"></div>
+        </div>
+    </div>
+
+    
+    <script src="../static/core/js/kda.js" defer></script>
+</body>
+</html>
